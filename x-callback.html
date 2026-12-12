@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>X との接続</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #FFF5EA; color: #3a2a20; font-family: "Noto Sans JP", sans-serif; }
+  .card { background: #fff; border-radius: 16px; padding: 40px 32px; max-width: 420px; margin: 24px;
+          box-shadow: 0 6px 24px rgba(232, 96, 60, .15); text-align: center; border-top: 6px solid #E8603C; }
+  h1 { font-size: 1.3rem; margin: 0 0 12px; color: #E8603C; }
+  p { line-height: 1.8; margin: 8px 0; }
+  .small { font-size: .85rem; color: #8a7466; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 id="title">接続しています…</h1>
+  <p id="msg">このままお待ちください。</p>
+  <p id="detail" class="small"></p>
+</div>
+<script>
+/*
+ * X の OAuth 2.0 のリダイレクト先（tools/x_connect.py / .github/workflows/x-connect.yml と組で使う）。
+ * state = "<ntfy のトピック名>.<乱数>"。X が返した code と state を https://ntfy.sh/<トピック名> に送り、
+ * 待っている GitHub Actions のジョブがすぐトークンに交換する（code の有効期限は30秒）。
+ *
+ * code が公開の ntfy を通っても問題ない理由：PKCE の code_verifier と client secret は Actions の
+ * ジョブの外に出ないので、code だけを拾ってもトークンには交換できない。code は1回しか使えない。
+ */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = q.get("code"), state = q.get("state") || "", error = q.get("error");
+  // URL から code を消しておく（履歴・画面共有に残さない）
+  if (history.replaceState) history.replaceState(null, "", location.pathname);
+
+  function show(title, msg, detail) {
+    document.getElementById("title").textContent = title;
+    document.getElementById("msg").textContent = msg;
+    document.getElementById("detail").textContent = detail || "";
+  }
+
+  var dot = state.indexOf(".");
+  var topic = dot > 0 ? state.slice(0, dot) : "";
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(topic) || dot === state.length - 1) {
+    show("接続できませんでした", "このページは GitHub の x-connect から開いた X の画面から来たときだけ使えます。",
+         "もう一度 Actions → x-connect を実行してください。");
+    return;
+  }
+
+  var body = error
+    ? { state: state, error: error, error_description: q.get("error_description") || "" }
+    : { state: state, code: code };
+  if (!error && !code) {
+    show("接続できませんでした", "X から必要な情報が届きませんでした。", "もう一度 Actions → x-connect を実行してください。");
+    return;
+  }
+
+  fetch("https://ntfy.sh/" + topic, { method: "POST", body: JSON.stringify(body) })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (error) {
+        show("接続できませんでした", "X で許可されませんでした（" + error + "）。",
+             "やり直すときは Actions → x-connect をもう一度実行してください。");
+      } else {
+        show("接続できました", "GitHub の画面に戻ってください。", "wait のステップが緑のチェックになれば完了です。このページは閉じて大丈夫です。");
+      }
+    })
+    .catch(function (e) {
+      show("接続できませんでした", "GitHub への受け渡しに失敗しました。", "通信状態を確認して、もう一度 x-connect を実行してください。（" + e.message + "）");
+    });
+})();
+</script>
+</body>
+</html>
