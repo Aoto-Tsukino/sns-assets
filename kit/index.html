@@ -9,6 +9,7 @@
 <style>
 :root{--accent:#E8603C;--bg:#FFF5EA;--ink:#3a2a20;--sub:#7a6455;--card:#fff;--line:#f1dccb}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
  font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
@@ -47,6 +48,20 @@ video{display:block;width:100%;max-height:62vh;aspect-ratio:9/16;object-fit:cont
 .cap-label{display:block;font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
 .caption{width:100%;font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffaf5;color:var(--ink);resize:vertical}
 .missing{background:#f6f0ea;border-radius:12px;padding:16px;color:var(--sub);text-align:center}
+.mode{margin:0 0 10px;padding:10px 12px;border-radius:12px;font-size:19px;font-weight:700;text-align:center;
+ background:#1f2a44;color:#fff}
+.mode b{font-size:24px;color:#FFD43B;margin:0 2px}
+.mode-photo{background:#2e6b4f}
+details.alt{margin:14px 0 0;border:2px solid var(--line);border-radius:14px;padding:0 12px}
+details.alt summary{font-weight:700;min-height:48px;display:flex;align-items:center;cursor:pointer}
+details.alt[open]{padding-bottom:12px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.thumb{position:relative;flex:0 0 auto;scroll-snap-align:start;display:block}
+.thumb img{display:block;width:96px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#eee;border:1px solid var(--line)}
+.thumb span{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;border-radius:999px;min-width:20px;padding:0 6px;text-align:center}
+.one-by-one{background:#fff3c4;border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0 0}
+.steps{margin:12px 0 0;padding-left:1.4em;font-size:15px}
+.steps li{margin:4px 0}
 footer{margin-top:32px;font-size:13px;color:var(--sub);text-align:center}
 </style>
 </head>
@@ -54,12 +69,13 @@ footer{margin-top:32px;font-size:13px;color:var(--sub);text-align:center}
 <main>
 <header>
 <h1>TikTok投稿キット</h1>
-<p>更新：2026/12/13 18:04（毎朝6時ごろ自動更新）</p>
+<p>更新：2026/12/14 10:02（毎朝6時ごろ自動更新）</p>
 </header>
 
 
 <details class="howto" open>
 <summary>投稿のしかた（1本 3分）</summary>
+<p class="tip">投稿ごとに「<b>今回は 動画 / 写真モード で投稿</b>」と出ています。写真モードのときは、その投稿の欄の手順に沿って画像をまとめて保存して投稿します。以下は動画の場合です。</p>
 <ol>
 <li><b>動画を保存</b>（下のオレンジのボタン）</li>
 <li>TikTok を開いて「<b>＋</b>」→ 右下の「<b>アップロード</b>」→ 保存した動画を選ぶ</li>
@@ -73,13 +89,13 @@ footer{margin-top:32px;font-size:13px;color:var(--sub);text-align:center}
 Android：「動画を保存」でダウンロードされ、ギャラリー（フォト）から選べます。</p>
 </details>
 
-<h2 class="day today">今日・12/13（日）</h2>
+<h2 class="day today">今日・12/14（月）</h2>
 <p class="empty">この日の TikTok 投稿はありません</p>
-<h2 class="day">明日・12/14（月）</h2>
+<h2 class="day">明日・12/15（火）</h2>
 <p class="empty">この日の TikTok 投稿はありません</p>
-<h2 class="day">あさって・12/15（火）</h2>
+<h2 class="day">あさって・12/16（水）</h2>
 <p class="empty">この日の TikTok 投稿はありません</p>
-<h2 class="day">12/16（水）</h2>
+<h2 class="day">12/17（木）</h2>
 <p class="empty">この日の TikTok 投稿はありません</p>
 <footer>投稿時刻は目安です。数時間ずれても大丈夫。</footer>
 </main>
@@ -95,6 +111,42 @@ Android：「動画を保存」でダウンロードされ、ギャラリー（�
     b.classList.remove('soon');
     if (jstDate(w) < jstDate(now)) { b.className = 'badge past'; b.textContent = 'まだなら今日投稿'; }
     else { b.className = 'badge now'; b.textContent = '投稿の時間です'; }
+  });
+})();
+
+// 写真モード：画像をまとめて共有メニューへ（iPhone は「画像を保存」で写真アプリに全部入る）
+(function(){
+  function photoFiles(sec){
+    if(sec._files)return Promise.resolve(sec._files);
+    if(sec._loading)return sec._loading;
+    var links=[].slice.call(sec.querySelectorAll('.thumb'));
+    sec._loading=Promise.all(links.map(function(a){
+      return fetch(a.getAttribute('href')).then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()})
+        .then(function(b){return new File([b],a.getAttribute('data-name'),{type:'image/jpeg'})});
+    })).then(function(fs){sec._files=fs;return fs},function(e){sec._loading=null;throw e});
+    return sec._loading;
+  }
+  function oneByOne(sec,btn){var n=sec.querySelector('.one-by-one');if(n)n.hidden=false;btn.hidden=true}
+  document.querySelectorAll('.save-all').forEach(function(btn){
+    var sec=btn.closest('.photo'),label=btn.textContent;
+    if(!navigator.canShare||!window.File){oneByOne(sec,btn);return}
+    // 写真モードの欄が開いたら先に読み込んでおく（タップから共有メニューまでを速くするため）
+    var d=btn.closest('details');
+    if(d)d.addEventListener('toggle',function(){if(d.open)photoFiles(sec).catch(function(){})});
+    else photoFiles(sec).catch(function(){});
+    btn.addEventListener('click',function(){
+      var ready=!!sec._files;
+      if(!ready)btn.textContent='読み込み中…';
+      photoFiles(sec).then(function(files){
+        if(!navigator.canShare({files:files})){btn.textContent=label;oneByOne(sec,btn);return}
+        return navigator.share({files:files}).then(function(){btn.textContent=label},function(e){
+          if(e&&e.name==='AbortError'){btn.textContent=label;return}
+          // 読み込みに時間がかかると共有メニューが開けないので、もう一度押してもらう
+          btn.textContent=ready?label:'準備できました。もう一度タップ';
+          if(ready)oneByOne(sec,btn);
+        });
+      }).catch(function(){btn.textContent=label;oneByOne(sec,btn)});
+    });
   });
 })();
 
