@@ -28,7 +28,7 @@
  * state = "<ntfy のトピック名>.<乱数>"。X が返した code と state を https://ntfy.sh/<トピック名> に送り、
  * 待っている GitHub Actions のジョブがすぐトークンに交換する（code の有効期限は30秒）。
  *
- * code が公開の ntfy を通っても問題ない理由：PKCE の code_verifier と client secret は Actions の
+ * code が公開の中継（smee.io）を通っても問題ない理由：PKCE の code_verifier と client secret は Actions の
  * ジョブの外に出ないので、code だけを拾ってもトークンには交換できない。code は1回しか使えない。
  */
 (function () {
@@ -59,7 +59,8 @@
     return;
   }
 
-  fetch("https://ntfy.sh/" + topic, { method: "POST", body: JSON.stringify(body) })
+  // 2026-12-17：ntfy.sh が Web ページからの送信を断るようになった（403 blocked）ため、smee.io（GitHub の中継サービス）に送る
+  fetch("https://smee.io/" + topic, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       if (error) {
