@@ -1,0 +1,94 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>API・GitHub の準備ガイド（画面ごとの手順）</title><style>body{max-width:720px;margin:0 auto;padding:16px 16px 60px;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#222;background:#fffdf8;overflow-wrap:anywhere}
+h1{font-size:22px;line-height:1.4}h2{font-size:19px;margin-top:36px;padding-bottom:4px;border-bottom:2px solid #ffd45c}h3{font-size:17px}
+a{color:#0b62c4;font-weight:600}li{margin:8px 0}ul,ol{padding-left:22px}li.t{list-style:none;margin-left:-22px;background:#fff;border:1px solid #e5dccb;border-radius:12px;padding:10px 14px}
+code{background:#f3eee3;border-radius:4px;padding:1px 5px}blockquote{margin:12px 0;padding:4px 14px;background:#fff3c4;border-radius:8px}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px}td,th{border:1px solid #e0d8c8;padding:6px 10px;text-align:left}</style></head><body><p><a href="./">← やることリスト</a></p><h1>API・GitHub の準備ガイド（画面ごとの手順）</h1>
+<h2>E. Instagram：Meta の開発者登録とアプリ作成（30〜60分）</h2>
+<h3>E-0. 事前準備（大事）</h3>
+<ul>
+<li class="t">⬜ <strong>Facebook アカウントが必要です</strong>。持っていない場合は作成してください（本名で作るのが規約です。投稿や友達追加は不要）
+<ul>
+<li>作ったばかりの Facebook アカウントは制限がかかりやすいので、<strong>作成→電話番号とメールの認証→数日待つ</strong>のがおすすめです</li>
+</ul>
+</li>
+<li class="t">⬜ Instagram（ラク道具ノート）が<strong>プロアカウント（クリエイター）</strong>で、<strong>公開アカウント</strong>になっていること</li>
+</ul>
+<h3>E-1. 開発者登録</h3>
+<ol>
+<li>パソコンで Facebook にログインした状態で <strong>developers.facebook.com</strong> を開く →「<strong>開始する</strong>（Get Started）」</li>
+<li>「次へ」→ プラットフォーム利用規約と開発者ポリシーに同意</li>
+<li><strong>電話番号</strong>に届く確認コード、<strong>メール</strong>に届く確認コードを入力</li>
+<li>職業：「<strong>クリエイター</strong>」などを選ぶ → 完了</li>
+</ol>
+<h3>E-2. アプリを作る</h3>
+<ol>
+<li>右上「<strong>マイアプリ</strong>」→「<strong>アプリを作成</strong>」</li>
+<li>アプリ名：<code>rakudougu-poster</code>（⚠️ 「insta」「Instagram」「FB」などを<strong>含めない</strong>。含めると作成に失敗します）、連絡先メール：自分のメール →「次へ」</li>
+<li>ユースケース：「<strong>コンテンツ管理</strong>」の中の「<strong>Instagramでのメッセージとコンテンツ管理</strong>」（Manage messaging &amp; content on Instagram）を選ぶ →「次へ」
+<ul>
+<li>⚠️ ユースケースは後から変えられません</li>
+</ul>
+</li>
+<li>ビジネスポートフォリオ：「<strong>現時点でビジネスポートフォリオを追加しない</strong>」（I don't want to connect a business portfolio yet）→「次へ」</li>
+<li>内容を確認 →「<strong>ダッシュボードに移動</strong>」（Go to dashboard）</li>
+</ol>
+<h3>E-3. Instagram アカウントをテスターとして追加</h3>
+<ol>
+<li>左メニュー「<strong>アプリの役割</strong>」→「<strong>役割</strong>」→「<strong>メンバーを追加</strong>」→「<strong>Instagramテスター</strong>」→ <code>rakudougu_note</code> を入力して追加</li>
+<li><strong>Instagram アプリ</strong>（スマホ）で：≡ →「設定とアクティビティ」→「<strong>ウェブサイトのアクセス許可</strong>」または「<strong>アプリとウェブサイト</strong>」→「<strong>テスターへの招待</strong>」→「<strong>許可する</strong>」
+<ul>
+<li>見つからない場合はブラウザ版 instagram.com の「設定」→「アプリとウェブサイト」→「テスターへの招待」</li>
+</ul>
+</li>
+</ol>
+<h3>E-4. アクセストークンを作る</h3>
+<ol>
+<li>
+<p>左メニュー「<strong>ユースケース</strong>」→ Instagram の項目の「<strong>カスタマイズ</strong>」→「<strong>InstagramログインによるAPI設定</strong>」（API setup with Instagram login）</p>
+</li>
+<li>
+<p>「1. Add all required permissions」の「<strong>Add all required permissions</strong>」を押す</p>
+</li>
+<li>
+<p>「2. Generate access tokens」の「<strong>Add account</strong>」→ Instagram にログイン（ラク道具ノート）→「<strong>許可する</strong>」→「理解しました」→「完了」</p>
+</li>
+<li>
+<p>一覧に <code>rakudougu_note</code> が出る →「<strong>Generate token</strong>」→ 表示された長い文字列（トークン）をコピー</p>
+</li>
+<li>
+<p>一覧に出ている <strong>Instagram の ID（数字）</strong> も控える</p>
+</li>
+<li>
+<p>GitHub の Secrets に登録</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Secret</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IG_ACCESS_TOKEN</code></td>
+<td>コピーしたトークン</td>
+</tr>
+<tr>
+<td><code>IG_USER_ID</code></td>
+<td>Instagram の ID（数字）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>数字の ID が見つからない場合は、トークンだけ登録して Claude に伝えてください。自動で調べる仕組みを用意します</li>
+</ul>
+</li>
+<li>
+<p>「3. Webhook」「4. ビジネスログイン」は<strong>設定しなくてOK</strong></p>
+</li>
+<li>
+<p>アプリは「<strong>開発モード</strong>」のままでOK（App Review も不要）</p>
+</li>
+</ol>
+<p>トークンの有効期限は60日ですが、B で作った合鍵で自動更新されます。</p>
+<hr />
+</body></html>

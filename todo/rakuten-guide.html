@@ -1,0 +1,210 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>楽天アフィリエイト・楽天ROOM 登録ガイド（画面ごとの手順）</title><style>body{max-width:720px;margin:0 auto;padding:16px 16px 60px;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#222;background:#fffdf8;overflow-wrap:anywhere}
+h1{font-size:22px;line-height:1.4}h2{font-size:19px;margin-top:36px;padding-bottom:4px;border-bottom:2px solid #ffd45c}h3{font-size:17px}
+a{color:#0b62c4;font-weight:600}li{margin:8px 0}ul,ol{padding-left:22px}li.t{list-style:none;margin-left:-22px;background:#fff;border:1px solid #e5dccb;border-radius:12px;padding:10px 14px}
+code{background:#f3eee3;border-radius:4px;padding:1px 5px}blockquote{margin:12px 0;padding:4px 14px;background:#fff3c4;border-radius:8px}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px}td,th{border:1px solid #e0d8c8;padding:6px 10px;text-align:left}</style></head><body><p><a href="./">← やることリスト</a></p><h1>楽天アフィリエイト・楽天ROOM 登録ガイド（画面ごとの手順）</h1>
+<h2>4. 楽天ROOM を始める</h2>
+<p>楽天ROOM は「おすすめ商品を並べた自分のお店ページ」です。ここから楽天市場に移って買われると報酬になります。</p>
+<h3>4-1. 登録</h3>
+<ol>
+<li>スマホに「<strong>楽天ROOM</strong>」アプリを入れる（App Store / Google Play）</li>
+<li>「<strong>ROOMにアカウント登録/ログイン</strong>」→ 楽天IDでログイン</li>
+<li><strong>ユーザー名</strong>：<code>ラク道具ノート</code></li>
+<li><strong>ROOM URL（ID）</strong>：<code>rakudougu_note</code>
+<ul>
+<li>⚠️ <strong>ROOM URL は後から変えられません</strong>。<code>rakudougu_note</code> が使えない場合は <code>rakudougu</code> → <code>rakudougu_note_jp</code> の順で試し、決めたものを Claude に教えてください</li>
+</ul>
+</li>
+<li>興味のあるジャンル：「インテリア・収納」「キッチン」「日用品」「家電」などを選んで「<strong>完了</strong>」</li>
+</ol>
+<h3>4-2. プロフィール</h3>
+<p>「<strong>my ROOM</strong>」→ 設定（歯車）→「<strong>プロフィール編集</strong>」</p>
+<ul>
+<li>アイコン：<code>brand/icon.png</code></li>
+<li>背景（ヘッダー）画像：<code>brand/header-room.jpg</code>（1842×614・JPG。ROOM の条件「横1842px以上・縦614px以上」に合わせてあります）
+<ul>
+<li>X 用の <code>header-x.png</code>（横長3:1・PNG）は ROOM では登録できないことがあるので使わない</li>
+<li>それでも登録できないときは：写真アプリに一度保存してから選び直す／アプリを最新にする／ブラウザ版（room.rakuten.co.jp）で試す。背景画像は<strong>なくても困りません</strong>（後回しでOK）</li>
+</ul>
+</li>
+<li>自己紹介（コピーして使えます）：<pre><code>知ってるだけで毎日がちょっとラクになる道具を集めています📒
+🧹家事・掃除 ／ 💻在宅ワーク ／ 🎒お出かけ
+SNS（X・Instagram・TikTok）で紹介した道具をここにまとめています
+※楽天アフィリエイトを利用しています（PR）
+</code></pre>
+<ul>
+<li>最後の1行は広告であることの表示です（ステマ規制への備え。すでに設定済みなら、この行を足すだけでOK）</li>
+</ul>
+</li>
+</ul>
+<h3>4-3. 最初の商品を並べる</h3>
+<ol>
+<li>画面下の「<strong>＋</strong>」→「<strong>商品キーワード検索から投稿</strong>」</li>
+<li>商品を検索 →「<strong>投稿</strong>」→ 紹介文を書いて「<strong>投稿</strong>」
+<ul>
+<li>紹介文は<strong>使ったことがある商品だけ感想を書く</strong>。使っていない商品は「こんな人に向いている」「選ぶポイント」など事実だけにする（使用感の捏造は禁止）</li>
+<li>他の人のレビューの転載は禁止</li>
+<li>2026-12-15 から、紹介文は人気 ROOM ユーザーの型（短い1行目 → ◆の箇条書き → <code>#PR</code> から始まるハッシュタグの行）で用意しています（<code>research/2026-12-15-room.md</code>）</li>
+</ul>
+</li>
+<li><strong>並べる商品と紹介文は <code>archive/room-items-20261214.md</code>・<code>archive/room-items-20261215.md</code> にあります</strong>（検索語と紹介文をコピーして貼るだけ。1日3〜5個ずつ）</li>
+<li>投稿が終わった画面で「コレクションに追加」が出たら、指定のコレクションを選ぶ（4-6 の C）</li>
+</ol>
+<blockquote>
+<p>ROOM への投稿は<strong>必ず手で行います</strong>（楽天のルールで自動投稿は禁止）。Claude は「並べる商品のリストと紹介文」を用意し、あなたがアプリで投稿する分担です。</p>
+</blockquote>
+<h3>4-4. ROOM の URL を確認する</h3>
+<p>「my ROOM」→ <strong>共有ボタン</strong> →「リンクをコピー」。
+✅ 確認済み（2026-12-14）：<strong><code>https://room.rakuten.co.jp/rakudougu_note_jp/items</code></strong>（ROOM ID は <code>rakudougu_note_jp</code>。後から変えられません）</p>
+<h3>4-5. 報酬率を上げる「ROOMランク」（任意・後でOK）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ランク</th>
+<th>上乗せ</th>
+<th>条件（主なもの）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td>+1%</td>
+<td>プロフィール設定・フォロー・いいねなどの活動に加えて、<strong>自分で撮った写真（#オリジナル写真）の投稿</strong></td>
+</tr>
+<tr>
+<td>A / S</td>
+<td>+2% / +3%</td>
+<td>楽天市場に送った人数の順位</td>
+</tr>
+</tbody>
+</table></div>
+<p>自分が持っている便利グッズを撮って投稿すると B ランクを目指せます（本当の体験談なので SNS 投稿にも使えます）。</p>
+<h3>4-6. コレクション（テーマ別の棚）を作る・商品を入れる</h3>
+<p>2026-12-15 追加。調べた内容は <code>research/2026-12-15-room.md</code>。
+コレクションは、ROOM に並べた商品を「大掃除」「寒さ対策」などのテーマでまとめた<strong>棚</strong>です。SNS で「ROOM のコレクション【大掃除】から見られます」と案内すると、見る人が目当ての商品にすぐたどり着けます。</p>
+<blockquote>
+<p>⚠️ 下の画面の名前は、解説記事（2021〜2025年）で確かめたものです。<strong>楽天の公式ヘルプには手順が載っておらず、いまのアプリで同じ表示かは確認できていません（未確認）</strong>。違う表示が出たら、そこで止まってスクリーンショットを Claude に送ってください。</p>
+</blockquote>
+<h4>作るコレクション（最初の3つ）</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>名前（そのまま貼る）</th>
+<th>入れる商品</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>【大掃除】年末の掃除がラクになる道具</code></td>
+<td>12/14 の窓・サッシ掃除の4個、12/15 の大掃除の6個、スチームクリーナー</td>
+</tr>
+<tr>
+<td><code>【寒さ対策】在宅ワーク・部屋の冷えに</code></td>
+<td>12/16 の寒さ対策の7個、フットウォーマー・デスクヒーター・電気ひざ掛け</td>
+</tr>
+<tr>
+<td><code>【キッチン】年末年始の料理・作り置き</code></td>
+<td>12/17 のキッチンの7個</td>
+</tr>
+</tbody>
+</table></div>
+<p>商品ごとの振り分けは <code>archive/room-items-20261215.md</code> の「コレクション」列にあります。</p>
+<h4>A. 新しくコレクションを作る（1つ目は5分ほど）</h4>
+<ol>
+<li>ROOM アプリの画面下の「<strong>＋</strong>」を押す</li>
+<li>出てきた選択肢から「<strong>新規コレクション作成</strong>」（記事によっては「新規コレクション」）を押す</li>
+<li>入力画面が開きます。上から順に：
+<ul>
+<li><strong>コレクション画像</strong>：なくても作れます（自動で中の商品の画像が使われます）。<strong>最初は設定しなくてOK</strong>（未確認：必須になっていたら、中に入れる商品の画像を1つ選べば大丈夫です）</li>
+<li><strong>ジャンル</strong>：「<strong>すべてのジャンル</strong>」を選ぶ
+<ul>
+<li>⚠️ ここがいちばんのつまずきどころです。「日用品」などを選ぶと、<strong>ジャンルが違う商品（例：寒さ対策の家電）を入れられなくなります</strong>。あとからジャンルを変えると、<strong>入れた商品が全部外れます</strong></li>
+</ul>
+</li>
+<li><strong>商品</strong>：「商品を選ぶ」などを押すと、自分が ROOM に並べた商品の一覧が出ます。入れたい商品を押してチェックを付けて「<strong>完了</strong>」（一度に選べるのは 1〜100 個）</li>
+<li><strong>コレクション名</strong>：上の表の名前をコピーして貼る（50字まで）</li>
+<li><strong>テーマタグ</strong>：選ばなくてOK</li>
+<li><strong>説明</strong>（500字まで）：下の文を貼る（コレクションごとに「〇〇」を変える）<pre><code>#PR SNS（X・Instagram・TikTok）で紹介した「〇〇」の道具をまとめました。仕様は各商品の紹介文と商品ページで確認してください。
+</code></pre>
+〇〇：大掃除／寒さ対策／年末年始のキッチン</li>
+</ul>
+</li>
+<li>右上などの「<strong>完了</strong>」を押す →「my ROOM」の「<strong>コレクション</strong>」タブに出てくれば完成
+<ul>
+<li>「コレクション」の数が 0 → 1 になったか、プロフィールの数字で確認できます</li>
+</ul>
+</li>
+</ol>
+<h4>B. もう並べてある商品をコレクションに入れる（12/14〜12/16 に並べた分）</h4>
+<ol>
+<li>画面下の「<strong>my ROOM</strong>」→「<strong>コレクション</strong>」タブ → 入れたいコレクションを開く</li>
+<li>「<strong>編集</strong>」を押す →「<strong>商品</strong>」を押す</li>
+<li>自分が並べた商品の一覧が出るので、入れたい商品にチェックを付けて「<strong>完了</strong>」
+<ul>
+<li>一覧は新しい順に並んでいるはずです（未確認）。12/14 の8個は下のほうにあります</li>
+<li>1つのコレクションに1回で入れられるのは 100 個まで（いまは十分です）</li>
+</ul>
+</li>
+<li>コレクションを開き直して、商品が入っているか確認</li>
+</ol>
+<blockquote>
+<p>1つの商品を<strong>2つのコレクションに入れてもかまいません</strong>（例：CICADA の排気口カバーを【キッチン】と【大掃除】の両方に）。</p>
+</blockquote>
+<h4>C. これから並べる商品を、並べるときにコレクションへ入れる（12/17 のキッチンの7個）</h4>
+<ol>
+<li>いつも通り「＋」→「商品キーワード検索から投稿」→ 商品を選ぶ → 紹介文を貼る →「<strong>投稿</strong>」</li>
+<li>投稿が終わった画面（「コレ！しました」のような画面）に「<strong>コレクションに追加</strong>」（「コレクションに追加しますか？」）が出るので、入れるコレクション（【キッチン】）を選んで「<strong>OK</strong>」
+<ul>
+<li>出なかった／閉じてしまったときは、あとで B の手順で入れれば大丈夫です</li>
+<li>【キッチン】をまだ作っていない場合は、その画面の「<strong>＋新規コレクションを作成</strong>」からも作れます（ジャンルは「すべてのジャンル」）</li>
+</ul>
+</li>
+</ol>
+<h4>D. コレクションのリンク（SNS・lit.link で使う）</h4>
+<ol>
+<li>「my ROOM」→「コレクション」→ コレクションを開く → <strong>共有ボタン</strong> →「リンクをコピー」</li>
+<li>コピーしたリンクを Claude に送ってください（lit.link のボタンや SNS の案内に使います）。リンクは <code>https://room.rakuten.co.jp/rakudougu_note_jp/1800…</code> のように、ROOM の住所のあとに数字が付いた形です（他のユーザーのコレクションで確認。2026-12-15）</li>
+</ol>
+<h4>E. ランキング動画を投稿する前に（2026-12-15 変更：並べ替えは不要）</h4>
+<p>動画とキャプションでは「コレクション【大掃除】にまとめてます」と、順位ごとの検索語（🔍）だけを案内します。<strong>コレクションの中の並び順は案内しないので、並べ替えや入れ直しはしなくて大丈夫です。</strong> 新しい商品をコレクションに入れるだけでOKです。</p>
+<ul>
+<li>見る人は、コレクションを開いて探すか、my ROOM の🔍で検索語を入れて探します（my ROOM の検索で自分の商品が出ることはオーナー確認済み、2026-12-15）</li>
+</ul>
+<h4>つまずきやすいところ</h4>
+<ul>
+<li><strong>コレクションの中は、あとから入れた商品ほど上（先頭）に出ます</strong>（オーナー確認、2026-12-15）。今は並び順を案内に使っていないので、入れる順番は気にしなくて大丈夫です（ROOM 登録キットは第1位が一番下の順のまま。上から入れると第1位が先頭に来ます）</li>
+<li><strong>ジャンルは必ず「すべてのジャンル」</strong>（上の A-3）</li>
+<li><strong>コレクションを削除すると、中の商品が my ROOM の先頭に並び直る</strong>ことがあります（記事の報告）。消したいときは先に Claude に相談してください</li>
+<li>「固定」（my ROOM の上に商品を固定する機能）はコレクションとは別の機能です。今は使わなくて大丈夫です</li>
+</ul>
+<h3>4-7. 並べた商品の紹介文をあとから直す</h3>
+<p>2026-12-15 追加。12/15・12/16 に並べた13個は旧い紹介文のままなので、<strong>時間があるときに</strong>新しい紹介文（<code>archive/room-items-20261215.md</code> の「編集できるなら差し替え」）に差し替えます。急ぎではありません（キッチンの7個を並べるほうが先）。</p>
+<blockquote>
+<p>⚠️ 手順は解説記事（2024年8月）によるもので、<strong>いまのアプリで同じ表示かは未確認</strong>です。</p>
+</blockquote>
+<ol>
+<li>画面下の「<strong>my ROOM</strong>」→「<strong>商品</strong>」タブ</li>
+<li>直したい商品を押して開く</li>
+<li>画面の<strong>左下</strong>にある「<strong>編集</strong>」を押す（となりに「削除」があるので押し間違えに注意）
+<ul>
+<li>左下に見当たらないときは、右上の「…」（その他）の中にあるかもしれません（未確認）</li>
+</ul>
+</li>
+<li>紹介文の欄の文字を全部消して、新しい紹介文を貼る</li>
+<li>「<strong>投稿</strong>」（または「保存」「完了」）を押す</li>
+<li>開き直して、新しい紹介文になっているか確認</li>
+</ol>
+<ul>
+<li>編集しても、いいねやコレクションの中身は消えないはずです（未確認）。心配なら、まず1個だけ直して確かめてください</li>
+<li><strong>削除して投稿し直すのは避けます</strong>（いいねが消え、並び順も変わるため）</li>
+</ul>
+<h2>6. 報酬を受け取る準備（報酬が月3,000円を超えそうになったら）</h2>
+<ul>
+<li>楽天銀行の口座を持っている：楽天会員情報に<strong>楽天銀行口座をリンク</strong>する</li>
+<li>楽天カードを持っている：何もしなくてOK（本人名義であること）</li>
+<li>どちらもない：報酬が増えてきた段階で、楽天銀行の口座開設（無料）を検討</li>
+</ul>
+<h3>現金で受け取りたい場合の別ルート</h3>
+<p><strong>もしもアフィリエイト</strong>経由で楽天市場の商品を紹介すると、報酬が<strong>銀行振込（月1,000円以上、手数料無料）</strong>になります（提携審査あり、報酬率は同程度）。Amazon の紹介にも使うので、SNS に投稿が数件たまったら登録します（手順書は別に作ります）。</p>
+<hr />
+</body></html>
